@@ -1,0 +1,32 @@
+code $ gcc -std=c11 -Wall -Wextra -Werror -O2 compare.c -o compare
+code $ gcc -std=c11 -Wall -Wextra -Werror -O2 fixed.c -o fixed
+code $ python3 bench.py
+   105 write  median=   0.028 ms syscw=   105  PASS (5 runs)
+   105 fwrite median=   0.011 ms syscw=     1  PASS (5 runs)
+100000 write  median=  29.429 ms syscw=100000  PASS (5 runs)
+100000 fwrite median=   1.106 ms syscw=    25  PASS (5 runs)
+code $ strace -c -e trace=write ./compare write 100000 quiet; echo "exit=$?"
+strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted
+strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted
+strace: PTRACE_SETOPTIONS: Operation not permitted
+strace: cleanup: waitpid(-1, __WALL): No child processes
+exit=1
+code $ strace -c -e trace=write ./compare fwrite 100000 quiet; echo "exit=$?"
+strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted
+strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted
+strace: PTRACE_SETOPTIONS: Operation not permitted
+strace: cleanup: waitpid(-1, __WALL): No child processes
+exit=1
+code $ printf 'Metro log ready.\n' > input.txt
+code $ ./fixed input.txt; echo "exit=$?"
+Metro log ready.
+exit=0
+code $ ./fixed nonexistent.txt; echo "exit=$?"
+open: No such file or directory
+exit=1
+code $ ./fixed .; echo "exit=$?"
+read: Is a directory
+exit=1
+code $ touch empty.txt; ./fixed empty.txt; echo "empty file exit=$?"
+empty file exit=0
+code $ 
