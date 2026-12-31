@@ -1,0 +1,7 @@
+interrupt             20 us
+validation           300 us
+decision             600 us
+command dispatch     400 us
+actuation           2500 us
+Total proposed budget: 3820 us
+Unallocated margin:    1180 us
