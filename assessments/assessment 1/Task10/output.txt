@@ -1,0 +1,64 @@
+
+Read call counts (including EOF)
+bytes=69, buffer=8, lines=5, read calls=10
+bytes=69, buffer=64, lines=5, read calls=3
+bytes=69, buffer=4096, lines=5, read calls=2
+bytes=4096, buffer=8, lines=341, read calls=513
+bytes=4096, buffer=64, lines=341, read calls=65
+bytes=4096, buffer=4096, lines=341, read calls=2
+bytes=1048576, buffer=8, lines=87381, read calls=131073
+bytes=1048576, buffer=64, lines=87381, read calls=16385
+bytes=1048576, buffer=4096, lines=87381, read calls=257
+
+Attempted strace -c on 69-byte file, buffer 64
+strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted
+strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted
+strace: PTRACE_SETOPTIONS: Operation not permitted
+strace: cleanup: waitpid(-1, __WALL): No child processes
+
+Timing tests (POSIX time plus high-resolution getrusage)
+getpid, trial 1
+getpid: 1000000 iterations, elapsed 0.089024 s, user 0.026632 s, system 0.061188 s, 89.0 ns/iteration
+real 0.09
+user 0.02
+sys 0.06
+getpid, trial 2
+getpid: 1000000 iterations, elapsed 0.086000 s, user 0.023985 s, system 0.062011 s, 86.0 ns/iteration
+real 0.08
+user 0.02
+sys 0.06
+getpid, trial 3
+getpid: 1000000 iterations, elapsed 0.073193 s, user 0.042507 s, system 0.030693 s, 73.2 ns/iteration
+real 0.07
+user 0.04
+sys 0.03
+ordinary, trial 1
+ordinary: 1000000 iterations, elapsed 0.001565 s, user 0.001572 s, system 0.000000 s, 1.6 ns/iteration
+real 0.00
+user 0.00
+sys 0.00
+ordinary, trial 2
+ordinary: 1000000 iterations, elapsed 0.002526 s, user 0.002531 s, system 0.000000 s, 2.5 ns/iteration
+real 0.00
+user 0.00
+sys 0.00
+ordinary, trial 3
+ordinary: 1000000 iterations, elapsed 0.002991 s, user 0.002998 s, system 0.000000 s, 3.0 ns/iteration
+real 0.00
+user 0.00
+sys 0.00
+fork, trial 1
+fork: 1000 iterations, elapsed 0.451100 s, user 0.000000 s, system 0.237596 s, 451100.1 ns/iteration
+real 0.45
+user 0.20
+sys 0.26
+fork, trial 2
+fork: 1000 iterations, elapsed 0.328641 s, user 0.002783 s, system 0.165231 s, 328641.2 ns/iteration
+real 0.33
+user 0.17
+sys 0.18
+fork, trial 3
+fork: 1000 iterations, elapsed 0.349674 s, user 0.000000 s, system 0.153317 s, 349673.6 ns/iteration
+real 0.35
+user 0.17
+sys 0.19
