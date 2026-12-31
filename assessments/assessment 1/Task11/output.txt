@@ -1,0 +1,6 @@
+40 trains: 40 RTOS instances, 600 cameras
+  at assumed 4 Mbit/s per camera: 2.40 Gbit/s
+  at assumed 4 Mbit/s per camera: 25.92 TB/day
+130 trains: 130 RTOS instances, 2400 cameras
+  at assumed 4 Mbit/s per camera: 9.60 Gbit/s
+  at assumed 4 Mbit/s per camera: 103.68 TB/day
