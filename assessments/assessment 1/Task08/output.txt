@@ -1,0 +1,7 @@
+Polling interval: 5000 us
+Polling worst-case detection: nearly 5000 us
+Interrupt reference latency: 20 us
+Detection delay ratio: 250x
+Polling checks each second: 200
+CPU fraction with assumed 5 us check: 0.10%
+Remaining deadline after reference IRQ: 4980 us
